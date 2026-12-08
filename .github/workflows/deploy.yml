@@ -48,9 +48,30 @@ jobs:
           node tests/market.test.js
       - name: Testes do módulo Mitos e homologação
         run: node tests/mitos.test.js
+      - name: Testes da Comunidade (chat, moderação, LGPD, WebRTC/TURN)
+        run: node tests/comunidade.test.js
+
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Playwright + Chromium (só no CI; o app continua sem dependências npm)
+        run: |
+          npm i --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Hub, Comunidade e videochamada no navegador
+        run: SCREENSHOTS=$RUNNER_TEMP/telas node tests/e2e/hub.e2e.js
+      - name: Capturas de tela
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: telas-e2e, path: "${{ runner.temp }}/telas", if-no-files-found: ignore, retention-days: 7 }
 
   publicar:
-    needs: testes
+    needs: [testes, navegador]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: ${{ (inputs.ambiente || (github.ref_name == 'main' && 'producao' || 'teste')) }}

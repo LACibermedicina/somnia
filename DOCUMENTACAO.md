@@ -454,3 +454,62 @@ O acervo foi resumido com palavras próprias a partir das fontes listadas em cad
 
 ### 21.8 Testes
 `make test` roda `api.test.js` (62), `market.test.js` (56) e `mitos.test.js` (47). A interface do hub foi verificada com Playwright (desktop 1440×900 e celular 390×844, sem erros de JavaScript); não há teste de navegador no CI.
+
+## 22. Comunidade em tempo real e videochamada (v0.2.0-alpha)
+
+### 22.1 Visão geral
+A janela **Comunidade** do hub (`public/hub/modules/comunidade.js`) substitui o esqueleto da v0.1.0. O servidor fica em `src/comunidade.js`, instalado por `server.js` como o módulo de Mitos. Tudo exige login (feito no Museu) e **consentimento explícito** antes de ler o histórico, enviar, denunciar ou entrar em chamada.
+
+| Sala | Quem acessa | Moderação | Vídeo |
+|---|---|---|---|
+| `geral` (Praça Geral) | todo usuário logado | admin | só com `RTC_SALAS=todas` (ou admin) |
+| `mito:<id>` (uma por mito publicado) | todo usuário logado | admin | só com `RTC_SALAS=todas` (ou admin) |
+| `guilda:<id>` (coleção `groups` do app clássico) | membros e admin; checado a cada envio e a cada evento | admin e **dono da guilda** | sim |
+
+O acesso é conferido no momento de cada entrega: quem sai de uma guilda deixa de receber os eventos da sala imediatamente.
+
+### 22.2 Tempo real
+`GET /api/stream/chat?room=…` é um SSE por janela aberta (o prefixo `/api/stream` já tem `proxy_buffering off` no Nginx, inclusive em `/teste/`). Eventos: `hello` (identificador da conexão, `cid`), `msg`, `del`, `hide`, `unhide`, `presence` (online e quem está na chamada), `reload`, `rtc-join`, `rtc`, `rtc-leave`. Ping a cada 25 s; no máximo 6 conexões por usuário e `CHAT_MAX_CONN` (2000) no total.
+
+### 22.3 Regras do chat
+- Texto de até 1000 caracteres; caracteres de controle e de inversão bidirecional são removidos; a interface sempre escapa o HTML.
+- `CHAT_PER_MIN` mensagens por minuto (padrão 15); mensagem idêntica repetida em 30 s é recusada.
+- Autor apaga a própria mensagem; moderador da sala apaga, oculta e reexibe; só o admin **silencia** (5 min a 90 dias) e ninguém silencia o root.
+- Denúncia com motivo (`ofensa`, `assedio`, `spam`, `dados_pessoais`, `conteudo_improprio`, `outro`) e nota opcional; uma por pessoa por mensagem; 20 por hora. Com `CHAT_AUTOHIDE` (3) denunciantes distintos a mensagem é ocultada até a revisão. A fila (🛡️) agrupa por mensagem; decisões resolvem as denúncias e vão para a auditoria (`chat:*`).
+- Conta suspensa não envia; silenciado não envia nem entra em chamadas.
+
+### 22.4 Videochamada (WebRTC)
+Malha P2P de até `RTC_MAX` pessoas (padrão 6). Quem entra recebe a lista de participantes e as configurações ICE e envia uma *offer* a cada um; os demais respondem. O servidor só repassa `offer`/`answer`/`ice` (até 20 KB, 900 sinais/min) entre conexões da **mesma sala e da mesma chamada**; mídia nunca passa pelo Node e nada é gravado. Fechar a janela, trocar de sala, revogar o consentimento ou perder a conexão encerra a participação.
+
+**TURN/STUN:** `setup-vps.sh` instala o **coturn** (compartilhado pelos dois ambientes) com `use-auth-secret`, portas 3478 (UDP/TCP), 5349 (TLS, com o certificado do Let's Encrypt copiado por um *deploy hook* do Certbot) e relay 49160–49200/UDP, bloqueando relay para redes privadas. O segredo fica em `/etc/somnia/turn.secret` e em `.env.gerado` (`TURN_SECRET`); `STUN_URLS`/`TURN_URLS` vão para o `.env`. Em `/api/rtc/join` o app emite credenciais temporárias no padrão do coturn: usuário `<expiração>:<id>` e senha `base64(HMAC-SHA1(TURN_SECRET, usuário))`, válidas por `TURN_TTL` (6 h). Use `--sem-turn` para não instalar. Sem TURN, chamadas entre redes com NAT restritivo (comum em 4G e redes corporativas) podem não conectar.
+
+### 22.5 LGPD
+- Base legal: consentimento (versão `CONSENT_VER`, data registrada em `chat_consent`), revogável a qualquer momento (`DELETE /api/chat/consent`).
+- Termos exibidos antes do primeiro uso e no painel 🔒: o que é guardado, que nada vai à IA, proibição de dados pessoais, moderação e vídeo sem gravação.
+- Direitos do titular: **exportação** (`GET /api/chat/export`, JSON) e **eliminação** (`DELETE /api/chat/mine`) de todas as mensagens próprias.
+- Retenção: mensagens e denúncias resolvidas são apagadas após `CHAT_RETENTION_DAYS` (180); silenciamentos vencidos são limpos de hora em hora.
+- Nenhuma rota da Comunidade envia texto à IA; o backup diário inclui as tabelas `chat*` (mesmo banco SQLite).
+
+### 22.6 Tabelas
+`chat(id, room, u, name, text, ts, hidden, why)`, `chat_reports(id, msg, room, by, motivo, nota, ts, status)` com `UNIQUE(msg, by)`, `chat_consent(u, ver, ts)`, `chat_mutes(u, until, by, motivo, ts)`. Criadas automaticamente na inicialização.
+
+### 22.7 Variáveis novas
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `CHAT_RETENTION_DAYS` | 180 | retenção das mensagens |
+| `CHAT_PER_MIN` | 15 | mensagens por usuário por minuto |
+| `CHAT_AUTOHIDE` | 3 | denunciantes distintos que ocultam a mensagem |
+| `CHAT_MAX_CONN` | 2000 | conexões SSE simultâneas da Comunidade |
+| `RTC_ENABLED` | true | `false` desliga a videochamada |
+| `RTC_SALAS` | guildas | `todas` libera vídeo também na Praça Geral e nas salas de mito |
+| `RTC_MAX` | 6 | pessoas por chamada (2 a 12; malha P2P) |
+| `STUN_URLS`, `TURN_URLS` | vazio | listas separadas por vírgula (preenchidas pelo `setup-vps.sh`) |
+| `TURN_SECRET` | vazio | segredo compartilhado com o coturn (`.env.gerado`) |
+| `TURN_TTL` | 21600 | validade, em segundos, das credenciais TURN |
+
+### 22.8 Acervo ampliado
+Três lendas fora de Santos, com fontes em cada item: **A Biquinha de Anchieta** (São Vicente), **A Cama de Anchieta** (Itanhaém) e **Hans Staden, o artilheiro da Bertioga** (Bertioga, com fonte primária de 1557 e alerta de leitura crítica do olhar europeu sobre os tupinambás). Novos personagens: José de Anchieta, Os viajantes da Biquinha, Hans Staden e Cunhambebe. Total: 19 mitos e 29 personagens. A Biblioteca ganhou o botão **Conversar sobre este mito**, que abre a sala do mito.
+
+### 22.9 Testes
+- `tests/comunidade.test.js` (88 verificações): login e consentimento, SSE e presença, limpeza de texto, limite por minuto, apagar, denúncia e ocultação automática, fila e decisões, silenciar, guildas (acesso, dona moderadora), sinalização WebRTC, credencial TURN (HMAC), limite da chamada, saída ao fechar conexão, exportação, eliminação, revogação, conta suspensa, `RTC_ENABLED=false` e homologação em `/teste`.
+- `tests/e2e/hub.e2e.js` (48 verificações, Playwright + Chromium): todos os módulos montam sem erro, leitura e flashcard das lendas novas, troca de idioma, clique duplo no fundo, layout de celular e, na Comunidade, termos, mensagem em tempo real entre dois navegadores, escape de HTML, denúncia e moderação pela interface e **videochamada real** com câmera e microfone simulados (conexão, vídeo e áudio remotos, câmera desligável, saída). Roda no job `navegador` do GitHub Actions (que agora também bloqueia o deploy) e localmente com `make e2e` (`CHROME_PATH=/usr/bin/google-chrome` para usar um Chrome instalado). Capturas de tela ficam como artefato da execução.

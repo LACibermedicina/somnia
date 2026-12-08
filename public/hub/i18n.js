@@ -93,5 +93,99 @@
       community_soon: 'रीयल-टाइम चैट और वीडियो कॉल अगले संस्करण में आएँगे। तब तक संग्रहालय के गिल्ड और सूचना-पट का उपयोग करें।', open_museum: 'संग्रहालय खोलें', version: 'संस्करण', loading: 'लोड हो रहा है…', none: 'कुछ नहीं मिला।', propose: 'नया मिथक प्रस्तावित करें', sensitive: 'संवेदनशील विषय'
     }
   };
+  /* Comunidade (chat, moderação, LGPD e vídeo) — v0.2.0-alpha */
+  const C = {
+    pt: {
+      c_login: 'Entre (pelo Museu) para conversar na Comunidade.', c_talk: 'Conversar sobre este mito', c_terms_t: 'Antes de entrar na Comunidade',
+      c_t1: 'Guardamos suas mensagens, a sala, a data e o seu nome de usuário para exibir a conversa a quem tem acesso à sala.',
+      c_t2: 'Mensagens nunca são enviadas à IA nem usadas para treinar modelos.',
+      c_t3: 'Não publique dados pessoais (seus ou de terceiros): telefone, endereço, CPF, saúde, sonhos privados.',
+      c_t4: 'A moderação pode ocultar mensagens e silenciar contas; três denúncias de pessoas diferentes ocultam a mensagem até a revisão.',
+      c_t5: 'A videochamada é ponto a ponto (ou passa criptografada pelo servidor TURN) e não é gravada. Só entra quem você vê na chamada.',
+      c_t6: 'Você pode baixar ou apagar todas as suas mensagens e revogar este consentimento a qualquer momento (LGPD, art. 18).',
+      c_ret: 'Retenção', c_days: 'dias', c_accept_chk: 'Li e concordo com as regras e o tratamento descritos acima.', c_accept: 'Aceitar e entrar', c_consent_on: 'Consentimento registrado em',
+      c_filter: 'Filtrar salas…', c_general: 'Geral', c_guilds: 'Guildas', c_myths: 'Salas dos mitos', c_no_guild: 'Crie ou entre numa guilda no Museu para ter uma sala privada com vídeo.',
+      c_online: 'online', c_in_call: 'na chamada', c_type: 'Escreva uma mensagem (Enter envia, Shift+Enter quebra linha)…', c_empty: 'Nenhuma mensagem ainda. Comece a conversa!', c_more: 'Mensagens anteriores',
+      c_report: 'Denunciar', c_delete: 'Apagar', c_hide: 'Ocultar', c_unhide: 'Reexibir', c_mute: 'Silenciar autor por 24 h', c_hidden: 'Mensagem ocultada', c_note: 'Detalhe (opcional)', c_reported: 'Denúncia enviada. Obrigado por cuidar da Comunidade!',
+      c_m_ofensa: 'Ofensa ou discurso de ódio', c_m_assedio: 'Assédio', c_m_spam: 'Spam', c_m_dados_pessoais: 'Dados pessoais expostos', c_m_conteudo_improprio: 'Conteúdo impróprio', c_m_outro: 'Outro',
+      c_muted: 'Você está silenciado até', c_muted_ok: 'Autor silenciado por 24 h.', c_mod: 'Moderação', c_no_reports: 'Nenhuma denúncia aberta.', c_resolve: 'Improcedente',
+      c_privacy: 'Privacidade', c_export: 'Baixar minhas mensagens', c_erase: 'Apagar todas as minhas mensagens', c_revoke: 'Revogar consentimento',
+      c_confirm_del: 'Apagar esta mensagem?', c_confirm_erase: 'Apagar todas as suas mensagens da Comunidade? Não dá para desfazer.', c_confirm_revoke: 'Revogar o consentimento? Você sai das salas e das chamadas; suas mensagens continuam até você apagá-las.',
+      c_join: 'Entrar na chamada', c_leave: 'Sair da chamada', c_video_guild: '📹 Vídeo nas salas de guilda', c_video_consent: 'Sua câmera e seu microfone serão compartilhados só com quem está nesta chamada. Nada é gravado. Você pode desligá-los a qualquer momento.', c_no_media: 'Não foi possível acessar câmera ou microfone.', c_reconnect: 'Conexão refeita: entre na chamada de novo.'
+    },
+    en: {
+      c_login: 'Sign in (through the Museum) to chat in the Community.', c_talk: 'Talk about this myth', c_terms_t: 'Before joining the Community',
+      c_t1: 'We store your messages, the room, the date and your username to show the conversation to people who can access the room.',
+      c_t2: 'Messages are never sent to AI or used to train models.',
+      c_t3: 'Do not post personal data (yours or anyone else\'s): phone, address, ID numbers, health, private dreams.',
+      c_t4: 'Moderators can hide messages and mute accounts; three reports from different people hide a message until it is reviewed.',
+      c_t5: 'Video calls are peer-to-peer (or relayed encrypted through the TURN server) and are never recorded. Only the people you see are in the call.',
+      c_t6: 'You can download or delete all your messages and withdraw this consent at any time (Brazilian LGPD, art. 18).',
+      c_ret: 'Retention', c_days: 'days', c_accept_chk: 'I have read and agree to the rules and data processing above.', c_accept: 'Accept and enter', c_consent_on: 'Consent recorded on',
+      c_filter: 'Filter rooms…', c_general: 'General', c_guilds: 'Guilds', c_myths: 'Myth rooms', c_no_guild: 'Create or join a guild in the Museum to get a private room with video.',
+      c_online: 'online', c_in_call: 'in call', c_type: 'Write a message (Enter sends, Shift+Enter for a new line)…', c_empty: 'No messages yet. Start the conversation!', c_more: 'Earlier messages',
+      c_report: 'Report', c_delete: 'Delete', c_hide: 'Hide', c_unhide: 'Unhide', c_mute: 'Mute author for 24 h', c_hidden: 'Message hidden', c_note: 'Details (optional)', c_reported: 'Report sent. Thanks for looking after the Community!',
+      c_m_ofensa: 'Insult or hate speech', c_m_assedio: 'Harassment', c_m_spam: 'Spam', c_m_dados_pessoais: 'Personal data exposed', c_m_conteudo_improprio: 'Inappropriate content', c_m_outro: 'Other',
+      c_muted: 'You are muted until', c_muted_ok: 'Author muted for 24 h.', c_mod: 'Moderation', c_no_reports: 'No open reports.', c_resolve: 'Dismiss',
+      c_privacy: 'Privacy', c_export: 'Download my messages', c_erase: 'Delete all my messages', c_revoke: 'Withdraw consent',
+      c_confirm_del: 'Delete this message?', c_confirm_erase: 'Delete all your Community messages? This cannot be undone.', c_confirm_revoke: 'Withdraw consent? You will leave rooms and calls; your messages stay until you delete them.',
+      c_join: 'Join call', c_leave: 'Leave call', c_video_guild: '📹 Video in guild rooms', c_video_consent: 'Your camera and microphone will be shared only with the people in this call. Nothing is recorded. You can turn them off at any time.', c_no_media: 'Could not access camera or microphone.', c_reconnect: 'Connection restored: please join the call again.'
+    },
+    es: {
+      c_login: 'Inicia sesión (desde el Museo) para conversar en la Comunidad.', c_talk: 'Conversar sobre este mito', c_terms_t: 'Antes de entrar en la Comunidad',
+      c_t1: 'Guardamos tus mensajes, la sala, la fecha y tu nombre de usuario para mostrar la conversación a quien tiene acceso a la sala.',
+      c_t2: 'Los mensajes nunca se envían a la IA ni se usan para entrenar modelos.',
+      c_t3: 'No publiques datos personales (tuyos o de otros): teléfono, dirección, documentos, salud, sueños privados.',
+      c_t4: 'La moderación puede ocultar mensajes y silenciar cuentas; tres denuncias de personas distintas ocultan el mensaje hasta su revisión.',
+      c_t5: 'La videollamada es punto a punto (o pasa cifrada por el servidor TURN) y no se graba. Solo están quienes ves en la llamada.',
+      c_t6: 'Puedes descargar o borrar todos tus mensajes y revocar este consentimiento en cualquier momento (LGPD de Brasil, art. 18).',
+      c_ret: 'Retención', c_days: 'días', c_accept_chk: 'Leí y acepto las reglas y el tratamiento descritos arriba.', c_accept: 'Aceptar y entrar', c_consent_on: 'Consentimiento registrado el',
+      c_filter: 'Filtrar salas…', c_general: 'General', c_guilds: 'Gremios', c_myths: 'Salas de los mitos', c_no_guild: 'Crea o únete a un gremio en el Museo para tener una sala privada con video.',
+      c_online: 'en línea', c_in_call: 'en la llamada', c_type: 'Escribe un mensaje (Enter envía, Mayús+Enter salto de línea)…', c_empty: 'Aún no hay mensajes. ¡Empieza la conversación!', c_more: 'Mensajes anteriores',
+      c_report: 'Denunciar', c_delete: 'Borrar', c_hide: 'Ocultar', c_unhide: 'Mostrar', c_mute: 'Silenciar autor 24 h', c_hidden: 'Mensaje oculto', c_note: 'Detalle (opcional)', c_reported: 'Denuncia enviada. ¡Gracias por cuidar la Comunidad!',
+      c_m_ofensa: 'Ofensa o discurso de odio', c_m_assedio: 'Acoso', c_m_spam: 'Spam', c_m_dados_pessoais: 'Datos personales expuestos', c_m_conteudo_improprio: 'Contenido inapropiado', c_m_outro: 'Otro',
+      c_muted: 'Estás silenciado hasta', c_muted_ok: 'Autor silenciado 24 h.', c_mod: 'Moderación', c_no_reports: 'No hay denuncias abiertas.', c_resolve: 'Improcedente',
+      c_privacy: 'Privacidad', c_export: 'Descargar mis mensajes', c_erase: 'Borrar todos mis mensajes', c_revoke: 'Revocar consentimiento',
+      c_confirm_del: '¿Borrar este mensaje?', c_confirm_erase: '¿Borrar todos tus mensajes de la Comunidad? No se puede deshacer.', c_confirm_revoke: '¿Revocar el consentimiento? Saldrás de las salas y llamadas; tus mensajes quedan hasta que los borres.',
+      c_join: 'Unirse a la llamada', c_leave: 'Salir de la llamada', c_video_guild: '📹 Video en salas de gremio', c_video_consent: 'Tu cámara y tu micrófono se compartirán solo con quienes están en esta llamada. Nada se graba. Puedes apagarlos cuando quieras.', c_no_media: 'No se pudo acceder a la cámara o al micrófono.', c_reconnect: 'Conexión restablecida: vuelve a unirte a la llamada.'
+    },
+    zh: {
+      c_login: '请（通过博物馆）登录后在社区聊天。', c_talk: '讨论这个神话', c_terms_t: '进入社区之前',
+      c_t1: '我们保存你的消息、房间、日期和用户名，以便向有权进入该房间的人显示对话。',
+      c_t2: '消息绝不会发送给 AI，也不会用于训练模型。',
+      c_t3: '请勿发布个人数据（你的或他人的）：电话、地址、证件号码、健康信息、私密梦境。',
+      c_t4: '管理员可以隐藏消息并禁言账号；来自三位不同用户的举报会在审核前隐藏该消息。',
+      c_t5: '视频通话为点对点连接（或经 TURN 服务器加密中继），不会被录制。只有你在通话中看到的人才能参与。',
+      c_t6: '你可以随时下载或删除自己的全部消息并撤回此同意（巴西 LGPD 第 18 条）。',
+      c_ret: '保留期', c_days: '天', c_accept_chk: '我已阅读并同意上述规则和数据处理方式。', c_accept: '同意并进入', c_consent_on: '同意记录时间',
+      c_filter: '筛选房间…', c_general: '综合', c_guilds: '公会', c_myths: '神话房间', c_no_guild: '在博物馆中创建或加入公会，即可拥有带视频的私人房间。',
+      c_online: '在线', c_in_call: '通话中', c_type: '输入消息（Enter 发送，Shift+Enter 换行）…', c_empty: '还没有消息。开始聊天吧！', c_more: '更早的消息',
+      c_report: '举报', c_delete: '删除', c_hide: '隐藏', c_unhide: '恢复显示', c_mute: '禁言作者 24 小时', c_hidden: '消息已隐藏', c_note: '补充说明（可选）', c_reported: '举报已提交。感谢你守护社区！',
+      c_m_ofensa: '侮辱或仇恨言论', c_m_assedio: '骚扰', c_m_spam: '垃圾信息', c_m_dados_pessoais: '泄露个人数据', c_m_conteudo_improprio: '不当内容', c_m_outro: '其他',
+      c_muted: '你已被禁言，直到', c_muted_ok: '作者已被禁言 24 小时。', c_mod: '管理', c_no_reports: '没有待处理的举报。', c_resolve: '驳回',
+      c_privacy: '隐私', c_export: '下载我的消息', c_erase: '删除我的全部消息', c_revoke: '撤回同意',
+      c_confirm_del: '删除这条消息？', c_confirm_erase: '删除你在社区的全部消息？此操作无法撤销。', c_confirm_revoke: '撤回同意？你将退出房间和通话；你的消息会保留，直到你删除它们。',
+      c_join: '加入通话', c_leave: '离开通话', c_video_guild: '📹 公会房间支持视频', c_video_consent: '你的摄像头和麦克风只会与本次通话中的人共享，不会录制。你可以随时关闭它们。', c_no_media: '无法访问摄像头或麦克风。', c_reconnect: '连接已恢复：请重新加入通话。'
+    },
+    hi: {
+      c_login: 'समुदाय में बातचीत के लिए (संग्रहालय से) लॉग इन करें।', c_talk: 'इस मिथक पर बात करें', c_terms_t: 'समुदाय में आने से पहले',
+      c_t1: 'हम आपके संदेश, कमरा, तारीख और उपयोगकर्ता नाम सहेजते हैं ताकि कमरे तक पहुँच रखने वालों को बातचीत दिखाई जा सके।',
+      c_t2: 'संदेश कभी भी AI को नहीं भेजे जाते और न ही मॉडल प्रशिक्षण में उपयोग होते हैं।',
+      c_t3: 'व्यक्तिगत डेटा (अपना या दूसरों का) पोस्ट न करें: फ़ोन, पता, पहचान संख्या, स्वास्थ्य, निजी सपने।',
+      c_t4: 'मॉडरेटर संदेश छिपा सकते हैं और खातों को मौन कर सकते हैं; तीन अलग लोगों की शिकायत पर संदेश समीक्षा तक छिप जाता है।',
+      c_t5: 'वीडियो कॉल सीधे (पीयर-टू-पीयर) या TURN सर्वर से एन्क्रिप्टेड होकर जाती है और रिकॉर्ड नहीं होती। कॉल में वही लोग हैं जिन्हें आप देखते हैं।',
+      c_t6: 'आप कभी भी अपने सभी संदेश डाउनलोड या हटा सकते हैं और यह सहमति वापस ले सकते हैं (ब्राज़ील LGPD, अनुच्छेद 18)।',
+      c_ret: 'संग्रहण अवधि', c_days: 'दिन', c_accept_chk: 'मैंने ऊपर दिए नियम और डेटा प्रसंस्करण पढ़ लिए हैं और सहमत हूँ।', c_accept: 'स्वीकार करें और प्रवेश करें', c_consent_on: 'सहमति दर्ज हुई',
+      c_filter: 'कमरे खोजें…', c_general: 'सामान्य', c_guilds: 'गिल्ड', c_myths: 'मिथक कमरे', c_no_guild: 'वीडियो वाला निजी कमरा पाने के लिए संग्रहालय में गिल्ड बनाएँ या जुड़ें।',
+      c_online: 'ऑनलाइन', c_in_call: 'कॉल में', c_type: 'संदेश लिखें (Enter भेजता है, Shift+Enter नई पंक्ति)…', c_empty: 'अभी कोई संदेश नहीं। बातचीत शुरू करें!', c_more: 'पिछले संदेश',
+      c_report: 'शिकायत करें', c_delete: 'हटाएँ', c_hide: 'छिपाएँ', c_unhide: 'फिर दिखाएँ', c_mute: 'लेखक को 24 घंटे मौन करें', c_hidden: 'संदेश छिपाया गया', c_note: 'विवरण (वैकल्पिक)', c_reported: 'शिकायत भेज दी गई। समुदाय का ध्यान रखने के लिए धन्यवाद!',
+      c_m_ofensa: 'अपमान या घृणा भाषण', c_m_assedio: 'उत्पीड़न', c_m_spam: 'स्पैम', c_m_dados_pessoais: 'व्यक्तिगत डेटा उजागर', c_m_conteudo_improprio: 'अनुचित सामग्री', c_m_outro: 'अन्य',
+      c_muted: 'आप मौन हैं, तब तक:', c_muted_ok: 'लेखक 24 घंटे के लिए मौन।', c_mod: 'मॉडरेशन', c_no_reports: 'कोई खुली शिकायत नहीं।', c_resolve: 'अस्वीकार करें',
+      c_privacy: 'गोपनीयता', c_export: 'मेरे संदेश डाउनलोड करें', c_erase: 'मेरे सभी संदेश हटाएँ', c_revoke: 'सहमति वापस लें',
+      c_confirm_del: 'यह संदेश हटाएँ?', c_confirm_erase: 'समुदाय के आपके सभी संदेश हटाएँ? यह वापस नहीं होगा।', c_confirm_revoke: 'सहमति वापस लें? आप कमरों और कॉल से बाहर हो जाएँगे; आपके संदेश तब तक रहेंगे जब तक आप उन्हें न हटाएँ।',
+      c_join: 'कॉल में जुड़ें', c_leave: 'कॉल छोड़ें', c_video_guild: '📹 गिल्ड कमरों में वीडियो', c_video_consent: 'आपका कैमरा और माइक्रोफ़ोन केवल इस कॉल के लोगों के साथ साझा होगा। कुछ भी रिकॉर्ड नहीं होता। आप कभी भी इन्हें बंद कर सकते हैं।', c_no_media: 'कैमरा या माइक्रोफ़ोन तक पहुँच नहीं मिली।', c_reconnect: 'कनेक्शन बहाल: कृपया कॉल में फिर से जुड़ें।'
+    }
+  };
+  for (const l in C) Object.assign(D[l], C[l]);
   window.I18N = { D, LANGS: ['zh', 'es', 'en', 'hi', 'pt'] };
 })();

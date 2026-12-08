@@ -3,6 +3,28 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento: SemVer com sufixo de fase.
 O ciclo de versões reinicia em `v0.1.0-alpha` com a reorganização em hub + módulo Mitos (o pacote anterior era o "Somnia 1.0 VPS").
 
+## [0.2.0-alpha] — 2026-12-08
+
+### Adicionado
+- **Comunidade em tempo real** (`src/comunidade.js`, `public/hub/modules/comunidade.js`): chat por SSE na Praça Geral, em uma sala por mito e nas salas privadas das guildas, com presença, histórico paginado e atalho **Conversar sobre este mito** na Biblioteca.
+- **Moderação**: denúncias com motivo, ocultação automática após 3 denunciantes distintos, fila 🛡️ agrupada por mensagem, ocultar/reexibir/apagar (admin e dono da guilda), silenciar por tempo (admin), auditoria de todas as decisões.
+- **Videochamada WebRTC** nas salas de guilda (malha P2P, até 6 pessoas), com microfone e câmera desligáveis; o servidor só repassa a sinalização e emite credenciais **TURN** temporárias (HMAC, padrão coturn).
+- **LGPD na Comunidade**: termos e consentimento explícito versionado, exportação e eliminação das próprias mensagens, revogação, retenção de 180 dias e nenhuma mensagem enviada à IA.
+- `deploy/setup-vps.sh` instala e configura o **coturn** (STUN/TURN, TLS com o certificado do Let's Encrypt, bloqueio de relay para redes privadas, portas no UFW); opção `--sem-turn`.
+- **Testes de navegador no CI**: `tests/e2e/hub.e2e.js` (Playwright) no novo job `navegador`, que agora é pré-requisito do deploy; inclui chamada de vídeo real entre dois navegadores. `make e2e`.
+- `tests/comunidade.test.js`: 88 verificações.
+- Acervo: **A Biquinha de Anchieta** (São Vicente), **A Cama de Anchieta** (Itanhaém) e **Hans Staden, o artilheiro da Bertioga** (Bertioga), com 10 fontes novas e 4 personagens (José de Anchieta, Os viajantes da Biquinha, Hans Staden, Cunhambebe). Total: 19 mitos e 29 personagens.
+- Textos da Comunidade nos 5 idiomas do seletor.
+
+### Alterado
+- `src/mitos.js` expõe `catalog` para outros módulos.
+- Ajuda do hub descreve a Comunidade e a privacidade do chat e do vídeo.
+
+### Conhecido / próximo ciclo
+- Malha P2P serve a grupos pequenos; para salas maiores será preciso um SFU.
+- A videochamada só fica disponível nas guildas por padrão (`RTC_SALAS=todas` libera nas salas públicas).
+- O login continua acontecendo no Museu (app clássico); um login nativo no hub fica para a próxima versão.
+
 ## [0.1.0-alpha] — 2026-11-18
 
 ### Adicionado
