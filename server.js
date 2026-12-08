@@ -235,6 +235,7 @@ async function callAI(prompt,max){if(!ENV.ANTHROPIC_API_KEY)deny(503,'IA não co
  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':ENV.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01'},body:JSON.stringify({model:ENV.ANTHROPIC_MODEL||'claude-sonnet-5-5',max_tokens:max||4000,messages:[{role:'user',content:prompt}]}),signal:AbortSignal.timeout(90000)});
  const j=await r.json().catch(()=>({}));if(!r.ok){console.error('[IA]',r.status,j&&j.error&&j.error.message);deny(502,'Falha ao consultar a IA.')}return (j.content||[]).map(x=>x.text||'').join('')}
 const MITOS=require('./src/mitos.js')({db,getDoc,putDoc,allDocs,deny,jbody,json,limit,sessUser,isPro,bcast,audit,callAI,ROOT,ENV});
+const COM=require('./src/comunidade.js')({db,getDoc,deny,jbody,json,limit,bcast,audit,catalog:MITOS.catalog,ENV});
 async function api(req,res,url){const ip=ipOf(req),p=url.pathname;
  if(req.method!=='GET'&&req.headers['x-requested-with']!=='somnia')deny(403,'Cabeçalho obrigatório ausente.');
  if(p==='/api/auth/me'){const u=sessUser(req);return json(res,200,{user:u&&{id:u.id,name:u.name,role:u.role,admin:u.admin},ai:!!ENV.ANTHROPIC_API_KEY,version:VERSION,env:BASE?'teste':'producao'})}
@@ -251,6 +252,7 @@ async function api(req,res,url){const ip=ipOf(req),p=url.pathname;
  const u=sessUser(req);if(!u)deny(401,'Faça login para continuar.');
  if(p==='/api/auth/password'&&req.method==='POST'){limit('pw:'+u.id,5,36e5);const b=await jbody(req),a=Q.acc.get(u.id);if(!safeEq(await scrypt(str(b.old,200),a.salt),a.hash))deny(401,'Senha atual incorreta.');if(str(b.new,200).length<8)deny(400,'A nova senha precisa de ao menos 8 caracteres.');
   await setPassword(u.id,a.name,str(b.new,200));db.prepare('DELETE FROM sessions WHERE u=? AND t<>?').run(u.id,cookieOf(req)[CK]);audit('password',u.id,ip);return json(res,200,{ok:true})}
+ if(await COM(req,res,url,ip,u))return;
  if(p==='/api/stream'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store',Connection:'keep-alive','X-Accel-Buffering':'no'});res.write(': ok\n\n');clients.add(res);req.on('close',()=>clients.delete(res));return}
  if(p==='/api/db'){const c=url.searchParams.get('c')||'',id=url.searchParams.get('id')||'';if(!/^[A-Za-z0-9_\-\/]{1,80}$/.test(c))deny(400,'Coleção inválida.');
   if(req.method==='GET')return json(res,200,readRows(c,u));

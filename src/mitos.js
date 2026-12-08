@@ -129,7 +129,9 @@ PERGUNTA: ${q}`;
   }
 
   /* devolve true se tratou a rota */
-  return async function route(req, res, url, ip) {
+  route.catalog = catalog;
+  return route;
+  async function route(req, res, url, ip) {
     const p = url.pathname;
     if (p === '/api/mitos' && req.method === 'GET') { return json(res, 200, catalog(sessUser(req))), true }
     if (p === '/api/i18n' && req.method === 'POST') { const b = await jbody(req); return json(res, 200, await translate(String(b.lang || ''), b.texts, ip)), true }
@@ -159,6 +161,6 @@ PERGUNTA: ${q}`;
       const b = await jbody(req); return json(res, 200, await guia(u, b.q)), true;
     }
     deny(404, 'Rota não encontrada.');
-  };
+  }
 };
 module.exports.LANGS = LANGS;

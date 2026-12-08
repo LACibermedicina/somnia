@@ -175,7 +175,7 @@
     renderFlags(); renderIcons(); renderDock(); renderUser(); HUB.setMuted(HUB.muted); clock(); setInterval(clock, 20000);
     await HUB.setLang(HUB.lang);
     await Promise.all([HUB.loadMe(), HUB.loadData()]);
-    $('#ver').textContent = 'v' + (HUB.version || '0.1.0-alpha') + (HUB.env === 'teste' ? ' · teste' : '');
+    $('#ver').textContent = 'v' + (HUB.version || '0.2.0-alpha') + (HUB.env === 'teste' ? ' · teste' : '');
     if (HUB.env === 'teste') document.body.classList.add('env-teste');
     const first = !store.get('seen-welcome', false), hash = location.hash.replace('#', '');
     if (hash && HUB.mods[hash.split('/')[0]]) HUB.open(hash.split('/')[0], hash.split('/')[1]); else HUB.open('boasvindas');

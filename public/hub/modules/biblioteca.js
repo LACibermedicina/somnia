@@ -28,7 +28,7 @@
     const chars = (m.personagens || []).map(id => HUB.idx.p.get(id)).filter(Boolean);
     w.body.innerHTML = `<div class="myth">
       <div class="myth-top"><button class="btn ghost" data-act="back">← <span data-i18n="back"></span></button>
-        <div class="grow"></div><button class="btn" data-open="flashcards" data-arg="${E(m.id)}">🃏 <span data-i18n="study"></span></button><button class="btn ghost" data-open="grafo" data-arg="${E(m.id)}">🕸️ <span data-i18n="see_graph"></span></button></div>
+        <div class="grow"></div><button class="btn" data-open="flashcards" data-arg="${E(m.id)}">🃏 <span data-i18n="study"></span></button><button class="btn ghost" data-open="grafo" data-arg="${E(m.id)}">🕸️ <span data-i18n="see_graph"></span></button><button class="btn ghost" data-open="comunidade" data-arg="mito:${E(m.id)}">💬 <span data-i18n="c_talk"></span></button></div>
       <div class="comic">
         <div class="panel p-art">${ART.scene(m, { burst: true })}<div class="p-title"><h2 class="tr">${E(m.titulo)}</h2></div><div class="p-bubble tr">${E(m.subtitulo || '')}</div></div>
         <div class="panel p-meta">

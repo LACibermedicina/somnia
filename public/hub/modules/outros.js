@@ -1,4 +1,4 @@
-/* Agenda (datas dos mitos + notas locais), Museu 3D (app clássico), Comunidade (esqueleto), Ajuda/Sobre e Guia Lume (avatar com IA) */
+/* Agenda (datas dos mitos + notas locais), Museu 3D (app clássico), Ajuda/Sobre e Guia Lume (avatar com IA) */
 (function () {
   const { E, $, $$ } = HUB;
 
@@ -39,31 +39,22 @@
     }
   });
 
-  /* ---------- Comunidade (esqueleto desta iteração) ---------- */
-  HUB.mod('comunidade', {
-    title: 'comunidade', w: 640, h: 440,
-    render(w) {
-      w.body.innerHTML = `<div class="soon">${ART.icon('comunidade', 120)}<p data-i18n="community_soon"></p>
-        <ul class="road"><li>💬 Chat em tempo real (WebSocket/SSE) por guilda e por mito</li><li>🎥 Salas de videochamada WebRTC com servidor TURN</li><li>🛡️ Moderação, denúncias e consentimento LGPD</li></ul>
-        <button class="btn" data-open="museu" data-i18n="open_museum"></button></div>`;
-    }
-  });
-
   /* ---------- Ajuda / Sobre ---------- */
   HUB.mod('ajuda', {
     title: 'ajuda', w: 720, h: 620,
     render(w) {
       const n = HUB.data ? HUB.data.mitos.length : 0, c = HUB.data ? HUB.data.personagens.length : 0;
       w.body.innerHTML = `<div class="help">
-        <div class="wl-head">${ART.lume(72)}<div><h2>Somnia <small id="ver2">v${E(HUB.version || '0.1.0-alpha')}</small></h2><p data-i18n="tagline"></p></div></div>
+        <div class="wl-head">${ART.lume(72)}<div><h2>Somnia <small id="ver2">v${E(HUB.version || '0.2.0-alpha')}</small></h2><p data-i18n="tagline"></p></div></div>
         <h4>Como usar</h4><ul>
           <li><b>Ícones animados</b> na área de trabalho e no dock abrem cada módulo em janelas arrastáveis e redimensionáveis (canto inferior direito).</li>
           <li><b>Fechar</b>: botão vermelho, tecla Esc ou <b>clique duplo no fundo</b> da área de trabalho.</li>
           <li><b>Bandeiras</b> no topo traduzem a interface; o conteúdo dos mitos é traduzido pela IA contextual do servidor (quando configurada) e fica em cache.</li>
           <li><b>Flashcards</b>: frente com pergunta-gatilho; verso com o infográfico de 4 quadrantes. Marque Errei/Difícil/Fácil para revisar no tempo certo.</li>
-          <li><b>Museu 3D</b>: abre o Somnia clássico (login, sonhos, cartas, loja de jogos e guildas).</li></ul>
+          <li><b>Museu 3D</b>: abre o Somnia clássico (login, sonhos, cartas, loja de jogos e guildas).</li>
+          <li><b>Comunidade</b>: chat em tempo real na Praça Geral, em uma sala por mito e nas salas privadas das guildas; nas guildas há <b>videochamada</b> (até 6 pessoas). Use ⚑ para denunciar e 🔒 para baixar ou apagar suas mensagens.</li></ul>
         <h4>Acervo</h4><p>${n} mitos e ${c} personagens de Santos e da Baixada Santista, com fontes primárias e secundárias indicadas em cada mito. Atributos das cartas são lúdicos (design de jogo), não dados históricos.</p>
-        <h4>Privacidade (LGPD)</h4><p>Esta área pública não coleta dados pessoais. Notas da agenda e progresso dos flashcards ficam só no seu navegador. Só textos públicos do acervo são enviados à IA para tradução; sonhos e pareceres nunca passam por esse serviço.</p>
+        <h4>Privacidade (LGPD)</h4><p>A área pública não coleta dados pessoais; a Comunidade só guarda mensagens de quem aceita os termos, nunca as envia à IA e permite exportar, apagar e revogar o consentimento. Vídeo e áudio não passam pelo servidor nem são gravados. Notas da agenda e progresso dos flashcards ficam só no seu navegador. Só textos públicos do acervo são enviados à IA para tradução; sonhos e pareceres nunca passam por esse serviço.</p>
         <p class="fine">Referência de pesquisa: Novo Milênio — Histórias e Lendas de Santos (novomilenio.inf.br/santos). Ilustrações geradas por código (SVG), sem imagens de terceiros.</p></div>`;
     }
   });

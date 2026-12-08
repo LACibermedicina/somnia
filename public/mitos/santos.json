@@ -17,7 +17,17 @@
     "cascudo": {"t": "CASCUDO, Luís da Câmara. Dicionário do Folclore Brasileiro. Rio de Janeiro: INL, 1954 (verbetes Lobisomem e Bruxa).", "url": "", "tipo": "secundaria"},
     "fgaspar": {"t": "MADRE DE DEUS, Frei Gaspar da. Memórias para a história da Capitania de São Vicente. Lisboa: Academia Real das Ciências, 1797.", "url": "", "tipo": "primaria"},
     "folheto1821": {"t": "SILVA, José Carvalho da. Santos 1º de Agosto de 1821. Quanto mais se vive mais se vê... Rio de Janeiro: Typographia Nacional, 1821 (folheto sobre o motim e o enforcamento de Chaguinhas; acervo BBM-USP).", "url": "https://digital.bbm.usp.br/handle/bbm/1548?locale=en", "tipo": "primaria"},
-    "chag_ihgsp": {"t": "GAZETA SP. Culto a santo negro da Liberdade pode virar patrimônio imaterial de SP (relatos registrados pelo IHGSP).", "url": "https://www.gazetasp.com.br/estado/culto-a-santo-negro-da-liberdade-pode-virar-patrimonio-imaterial-de-sp/", "tipo": "secundaria"}
+    "chag_ihgsp": {"t": "GAZETA SP. Culto a santo negro da Liberdade pode virar patrimônio imaterial de SP (relatos registrados pelo IHGSP).", "url": "https://www.gazetasp.com.br/estado/culto-a-santo-negro-da-liberdade-pode-virar-patrimonio-imaterial-de-sp/", "tipo": "secundaria"},
+    "pmsv_biquinha": {"t": "PREFEITURA DE SÃO VICENTE. Biquinha de Anchieta (fotografia e descrição em domínio público, Wikimedia Commons).", "url": "https://commons.wikimedia.org/wiki/File:Biquinha_saovicente_sp.jpg", "tipo": "secundaria"},
+    "dl_biquinha": {"t": "DIÁRIO DO LITORAL. Um dos monumentos mais antigos do Brasil está no litoral de SP: conheça. jun. 2024.", "url": "https://www.diariodolitoral.com.br/sao-vicente/um-dos-monumentos-mais-antigos-do-brasil-esta-no-litoral-de-sp-conheca/", "tipo": "secundaria"},
+    "unisanta_biquinha": {"t": "MIRANDA, Victor. Reportagem sobre as lendas e a qualidade da água da Biquinha de São Vicente (sucursal). Hemeroteca Unisanta, recorte a534.", "url": "https://sites.unisanta.br/hemeroteca/arquivos/a534.pdf", "tipo": "secundaria", "nota": "Recorte de jornal digitalizado; conferir data e veículo no acervo da Unisanta."},
+    "antagonista_sv": {"t": "O ANTAGONISTA. A cidade mais antiga do Brasil que divide uma ilha com Santos (registro da crença de que quem bebe da Biquinha volta à cidade).", "url": "https://oantagonista.com.br/?p=1989031", "tipo": "secundaria"},
+    "pmi_cama": {"t": "PREFEITURA DE ITANHAÉM. Passarela de acesso à Cama de Anchieta será inaugurada neste domingo. Secretaria de Comunicação, 14 dez. 2005.", "url": "https://www.itanhaem.sp.gov.br/banco_dados/dezembro/13.12_cama_do_anchieta.doc", "tipo": "secundaria"},
+    "pmi_caminhos": {"t": "PREFEITURA DE ITANHAÉM. Caminhos de Anchieta é atração em Itanhaém (Cama, Painéis e Pocinho de Anchieta). Secretaria de Comunicação, 24 set. 2010.", "url": "https://itanhaem.sp.gov.br/banco_dados/setembro10/24.09.10_caminhos_ancheita.doc", "tipo": "secundaria"},
+    "dl_cama": {"t": "DIÁRIO DO LITORAL. Praia de Itanhaém possui cama de pedra onde dormiu um santo católico.", "url": "https://www.diariodolitoral.com.br/itanhaem/praia-do-litoral-de-sp-possui-cama-de-pedra-onde-dormiu-um-santo/", "tipo": "secundaria"},
+    "staden1557": {"t": "STADEN, Hans. Warhaftig Historia und beschreibung eyner Landtschafft der Wilden, Nacketen, Grimmigen Menschfresser Leuthen... Marburg: Andres Kolbe, 1557 (em português: Duas viagens ao Brasil).", "url": "", "tipo": "primaria"},
+    "hakluyt1874": {"t": "STADEN, Hans. The captivity of Hans Stade of Hesse in A.D. 1547–1555 among the wild tribes of Eastern Brazil. Trad. Albert Tootal; notas de Richard F. Burton. Londres: Hakluyt Society, 1874 (n. 51).", "url": "https://www.archive.org/download/no51works01hakluoft/no51works01hakluoft_bw.pdf", "tipo": "secundaria", "nota": "A introdução de Burton descreve as ruínas do forte da Bertioga onde Staden serviu."},
+    "infoescola_staden": {"t": "INFOESCOLA. Duas Viagens ao Brasil (Hans Staden): cronologia da captura em Bertioga e do cativeiro na aldeia de Cunhambebe.", "url": "https://www.infoescola.com/livros/duas-viagens-ao-brasil-hans-staden", "tipo": "secundaria", "nota": "Fonte de divulgação: confirmar as datas na edição crítica do relato."}
   },
   "mitos": [
     {
@@ -756,6 +766,144 @@
           "glossario": [["D.P.II", "Dom Pedro II"], ["Segundo Reinado", "período de governo de D. Pedro II (1840–1889)"]]
         }
       }
+    },
+    {
+      "id": "biquinha-anchieta",
+      "titulo": "A Biquinha de Anchieta",
+      "subtitulo": "Quem bebe da água da bica sempre volta a São Vicente",
+      "local": "Praça 22 de Janeiro, junto à Ponte Pênsil",
+      "municipio": "São Vicente",
+      "epoca": "Tradição desde o séc. XVI (fonte datada de 1553)",
+      "ano": 1553,
+      "tipo": "encantamento",
+      "motivo": "fonte",
+      "raridade": "Rara",
+      "resumo": "No centro de São Vicente, a fonte conhecida como Biquinha de Anchieta abastece a população há séculos. A tradição liga o lugar ao jesuíta José de Anchieta, que teria bebido ali e ensinado os indígenas ao redor da bica. Dela nasceu a crença mais repetida da cidade: quem prova da água acaba voltando.",
+      "historia": "A fonte é apresentada pela prefeitura como existente desde 1553 e foi, durante séculos, uma das principais fontes de água da vila; hoje é reconhecida pelos azulejos pintados à mão. A memória local associa a bica ao padre José de Anchieta (1534–1597), que teria usado o lugar para a catequese. Uma reportagem regional observa que a água vem de uma nascente subterrânea, não do Morro dos Barbosas como muita gente imagina, e registra a desconfiança de visitantes sobre sua pureza, rebatida pelos cuidadores do local. Sobre esse cenário cresceu a promessa encantada: o visitante que bebe da Biquinha volta à cidade — às vezes, dizem, para ficar e casar. É uma lenda de pertencimento, contada à porta da primeira vila do Brasil.",
+      "personagens": ["jose-anchieta", "viajantes-biquinha"],
+      "tags": ["água", "Anchieta", "retorno", "São Vicente", "patrimônio"],
+      "fontes": ["pmsv_biquinha", "dl_biquinha", "unisanta_biquinha", "antagonista_sv"],
+      "datas": [{"d": "1532-01-22", "t": "Fundação de São Vicente — a Biquinha fica na Praça 22 de Janeiro"}],
+      "flashcard": {
+        "pergunta": "Por que tanta gente acredita que beber da Biquinha faz voltar a São Vicente?",
+        "b": {
+          "etapas": [
+            {"t": "Origem", "d": "Fonte da vila datada de 1553, usada por séculos.", "ic": "gota"},
+            {"t": "Memória", "d": "Tradição a liga a José de Anchieta e à catequese.", "ic": "pergaminho"},
+            {"t": "Crença", "d": "Quem bebe da água volta à cidade.", "ic": "chave"},
+            {"t": "Legado", "d": "Cartão-postal com azulejos e água ainda consumida.", "ic": "casa"}
+          ],
+          "critico": "Ponto crítico: a presença de Anchieta na bica é tradição, não fato documentado em detalhe."
+        },
+        "c": {
+          "manifestacao": "Promessa de retorno a quem bebe da fonte.",
+          "contexto": "São Vicente, primeira vila do Brasil; água como bem escasso na colônia.",
+          "inflexao": "Da fonte utilitária ao símbolo turístico e afetivo.",
+          "chave": "Beber o lugar é aceitar pertencer a ele."
+        },
+        "d": {
+          "entrada": "Registro da Biquinha de Anchieta",
+          "literal": {"rotulo": "Leitura literal / histórica", "itens": ["Fonte pública ativa desde o séc. XVI (data oficial 1553)", "Água de nascente subterrânea", "Patrimônio azulejado no centro"]},
+          "simbolica": {"rotulo": "Leitura simbólica", "itens": ["Água como laço com a terra", "Bênção atribuída ao jesuíta", "Rito de retorno do viajante"]},
+          "cruzamento": "Comparar com A Fonte do Itororó e A Fonte de Dom Pedro II (fontes que viram lenda em Santos)."
+        },
+        "e": {
+          "pontos": ["Lenda de encantamento ligada a uma fonte real.", "Associação com Anchieta vem da tradição local.", "Crença: quem bebe volta à cidade.", "Bom exemplo de lenda de pertencimento."],
+          "glossario": [["bica", "fonte de onde a água corre por um cano ou calha"], ["catequese", "ensino religioso, aqui feito por jesuítas aos indígenas"]]
+        }
+      }
+    },
+    {
+      "id": "cama-anchieta",
+      "titulo": "A Cama de Anchieta",
+      "subtitulo": "A rocha onde o jesuíta descansava e escrevia versos",
+      "local": "Costão entre a Praia do Sonho e a Praia da Gruta",
+      "municipio": "Itanhaém",
+      "epoca": "Séc. XVI (tradição); Anchieta esteve em Itanhaém, p. ex., na quaresma de 1563",
+      "ano": 1563,
+      "tipo": "milagre",
+      "motivo": "pedra",
+      "raridade": "Épica",
+      "resumo": "No costão da Praia do Sonho, em Itanhaém, há uma laje escavada pelo mar e pelo vento em forma de leito. Segundo a lenda, era ali que o padre José de Anchieta repousava, meditava e buscava inspiração para seus versos à Virgem. A rocha virou ponto de peregrinação, ligada por uma passarela desde 2005.",
+      "historia": "Itanhaém, uma das vilas mais antigas do país, guarda vários lugares associados ao jesuíta José de Anchieta, que percorreu o litoral catequizando, batizando e ensinando. A formação rochosa em formato de cama, encravada entre o costão e o mar, é o mais visitado deles: a tradição diz que o padre descansava ali e compunha poemas, e a prefeitura costuma relacioná-la ao poema latino em louvor da Virgem Maria. O roteiro 'Caminhos de Anchieta' inclui também o Pocinho, que, segundo a tradição, os indígenas construíram sob orientação do beato para facilitar a pesca. Em dezembro de 2005 foi inaugurada uma passarela de madeira até a Cama, em parceria com instituições das Ilhas Canárias, terra natal de Anchieta; milhares de pessoas foram à inauguração. Anchieta foi beatificado em 1980 e canonizado em 2014.",
+      "personagens": ["jose-anchieta"],
+      "tags": ["Anchieta", "pedra", "poesia", "peregrinação", "Itanhaém"],
+      "fontes": ["pmi_cama", "pmi_caminhos", "dl_cama"],
+      "datas": [{"d": "1597-06-09", "t": "Morte de José de Anchieta; 9 de junho é celebrado em Itanhaém como Dia de Anchieta"}, {"d": "2005-12-18", "t": "Inauguração da passarela até a Cama de Anchieta"}],
+      "flashcard": {
+        "pergunta": "Como uma laje esculpida pelo mar virou a 'cama' de um santo?",
+        "b": {
+          "etapas": [
+            {"t": "Paisagem", "d": "Laje plana escavada pelo mar e pelo vento no costão.", "ic": "bussola"},
+            {"t": "Atribuição", "d": "Tradição: Anchieta descansava e escrevia ali.", "ic": "pergaminho"},
+            {"t": "Devoção", "d": "Roteiro Caminhos de Anchieta e peregrinação.", "ic": "vela"},
+            {"t": "Legado", "d": "Passarela (2005) e marco do turismo religioso.", "ic": "casa"}
+          ],
+          "critico": "Ponto crítico: a presença de Anchieta em Itanhaém é registrada; o uso daquela pedra específica é tradição."
+        },
+        "c": {
+          "manifestacao": "Rocha em forma de leito associada ao repouso e à poesia do jesuíta.",
+          "contexto": "Catequese jesuítica no litoral paulista no séc. XVI.",
+          "inflexao": "Formação natural reinterpretada como relíquia.",
+          "chave": "A paisagem ganha sentido sagrado ao receber uma história."
+        },
+        "d": {
+          "entrada": "Registro da Cama de Anchieta",
+          "literal": {"rotulo": "Leitura literal / geológica e histórica", "itens": ["Erosão marinha e eólica no costão", "Anchieta percorreu o litoral e passou por Itanhaém", "Passarela inaugurada em dez. 2005"]},
+          "simbolica": {"rotulo": "Leitura simbólica", "itens": ["Repouso do santo junto ao mar", "Inspiração poética como dom", "Pedra como relíquia natural"]},
+          "cruzamento": "Comparar com A Gruta Escondida na Montanha (Santos) e A Biquinha de Anchieta (São Vicente)."
+        },
+        "e": {
+          "pontos": ["Lenda de fé ancorada em uma formação natural.", "Ligada ao poema de Anchieta à Virgem.", "Faz parte do roteiro Caminhos de Anchieta.", "Anchieta: beato em 1980, santo em 2014."],
+          "glossario": [["costão", "encosta rochosa à beira-mar"], ["beato", "pessoa declarada bem-aventurada pela Igreja, etapa anterior à canonização"]]
+        }
+      }
+    },
+    {
+      "id": "hans-staden-bertioga",
+      "titulo": "Hans Staden, o artilheiro da Bertioga",
+      "subtitulo": "Capturado na mata, salvo por um navio: o relato que fez a Europa imaginar o Brasil",
+      "local": "Forte da Bertioga e canal de Bertioga",
+      "municipio": "Bertioga",
+      "epoca": "1550–1555 (captura em 1554)",
+      "ano": 1554,
+      "tipo": "história-lenda",
+      "motivo": "navio",
+      "raridade": "Lendária",
+      "resumo": "O alemão Hans Staden servia como artilheiro no forte que guardava a barra da Bertioga quando foi capturado por guerreiros tupinambás ao caçar fora dos muros. Passou cerca de nove meses na aldeia do chefe Cunhambebe esperando ser morto em ritual, até ser resgatado por um navio francês. Seu livro de 1557, com xilogravuras, virou best-seller e moldou por séculos a imagem europeia do Brasil.",
+      "historia": "Depois de naufragar no litoral, Staden chegou a São Vicente e foi contratado pelos colonos portugueses para defender o forte da Bertioga, posto avançado contra os tupinambás, aliados dos franceses. Em 1554, caçando sozinho fora da fortificação, foi capturado e levado para Ubatuba (Uwattibi, no relato), onde passou meses sob a autoridade de Cunhambebe, um dos chefes mais temidos da costa. Ele conta ter escapado do sacrifício convencendo os captores de que não era português e ganhando fama de curandeiro e intermediário religioso; por fim, foi resgatado por uma embarcação francesa. Em 1557 publicou em Marburg a 'História Verdadeira', ilustrada, que circulou por toda a Europa. Historiadores leem o relato com cautela: é o testemunho de um europeu em guerra, que descreve a antropofagia ritual tupinambá com olhar estrangeiro. Por isso ele é, ao mesmo tempo, documento valioso e origem de estereótipos — a fronteira entre crônica e lenda.",
+      "personagens": ["hans-staden", "cunhambebe"],
+      "tags": ["Bertioga", "século XVI", "tupinambás", "relato de viagem", "fortaleza"],
+      "fontes": ["staden1557", "hakluyt1874", "infoescola_staden"],
+      "datas": [{"d": "1554-10-31", "t": "Fim do cativeiro de Hans Staden (data da cronologia mais citada)"}],
+      "flashcard": {
+        "pergunta": "O que o relato de Hans Staden revela — e o que ele distorce — sobre a Bertioga do séc. XVI?",
+        "b": {
+          "etapas": [
+            {"t": "Condições", "d": "Forte da Bertioga guarda a barra contra os tupinambás.", "ic": "bussola"},
+            {"t": "Evento", "d": "Staden é capturado na mata (1554).", "ic": "corda"},
+            {"t": "Desdobramento", "d": "Meses na aldeia de Cunhambebe; resgate por navio francês.", "ic": "ampulheta"},
+            {"t": "Legado", "d": "Livro de 1557 molda a imagem europeia do Brasil.", "ic": "pergaminho"}
+          ],
+          "critico": "Ponto crítico: fonte primária escrita por um combatente europeu — ler com crítica às representações dos indígenas."
+        },
+        "c": {
+          "manifestacao": "Sobrevivência de um europeu cativo e relato sensacional da captura.",
+          "contexto": "Guerra entre portugueses (e tupiniquins) e tupinambás aliados dos franceses.",
+          "inflexao": "De testemunho pessoal a estereótipo do 'canibal' na Europa.",
+          "chave": "Quem conta a história decide como o outro aparece nela."
+        },
+        "d": {
+          "entrada": "Registro de Hans Staden",
+          "literal": {"rotulo": "Leitura literal / histórica", "itens": ["Artilheiro do forte da Bertioga", "Cativeiro de cerca de nove meses (1554)", "Livro publicado em Marburg, 1557"]},
+          "simbolica": {"rotulo": "Leitura simbólica", "itens": ["Fronteira entre 'civilizado' e 'selvagem' construída pelo narrador", "Fé como salvação pessoal", "Brasil como terra de perigo e maravilha"]},
+          "cruzamento": "Comparar com O Ipupiara de São Vicente (Gândavo, 1576): outro relato europeu que fixou o 'monstruoso' no litoral."
+        },
+        "e": {
+          "pontos": ["Personagem histórico, relato com elementos lendários.", "Cunhambebe foi um chefe tupinambá real.", "Antropofagia ritual descrita por olhar estrangeiro.", "Livro ilustrado foi sucesso editorial no séc. XVI."],
+          "glossario": [["tupinambás", "povos tupis da costa, aliados dos franceses no séc. XVI"], ["xilogravura", "gravura em madeira usada para ilustrar livros impressos"], ["condestável", "chefe da artilharia de uma fortaleza"]]
+        }
+      }
     }
   ],
   "personagens": [
@@ -783,6 +931,10 @@
     {"id": "chaguinhas-cabo", "nome": "Chaguinhas", "papel": "Cabo Francisco José das Chagas (1821)", "classe": "Mártir Popular", "tipo": "soldado", "raridade": "Lendária", "historico": "historico", "mitos": ["chaguinhas"], "bio": "Líder do motim de Santos por soldos atrasados. Executado em São Paulo em 20/9/1821; a corda teria se rompido. Venerado como santo popular.", "atributos": {"misterio": 7, "coragem": 10, "fe": 9, "astucia": 6, "assombro": 6}, "habilidade": "Corda Rompida: sobrevive à primeira derrota."},
     {"id": "cotindiba", "nome": "Joaquim José Cotindiba", "papel": "Companheiro de motim de Chaguinhas", "classe": "Soldado Rebelde", "tipo": "soldado", "raridade": "Rara", "historico": "historico", "mitos": ["chaguinhas"], "bio": "Também condenado à forca pelo motim de 1821 em Santos.", "atributos": {"misterio": 3, "coragem": 9, "fe": 6, "astucia": 5, "assombro": 3}, "habilidade": "Lealdade: +2 de Coragem ao lado de Chaguinhas."},
     {"id": "sr-rato", "nome": "Sr. Rato", "papel": "Francisco José Ribeiro Rato, comerciante", "classe": "Mercador", "tipo": "comerciante", "raridade": "Comum", "historico": "historico", "mitos": ["rato-sobrenome"], "bio": "Dono do 'Armazém do Rato', adotou o apelido como sobrenome. Morreu em 1854.", "atributos": {"misterio": 2, "coragem": 4, "fe": 4, "astucia": 8, "assombro": 2}, "habilidade": "Freguesia: compra uma carta extra."},
-    {"id": "dom-pedro-ii", "nome": "Dom Pedro II", "papel": "Imperador do Brasil (visita de 1846)", "classe": "Imperador Poeta", "tipo": "imperador", "raridade": "Épica", "historico": "historico", "mitos": ["fonte-dom-pedro"], "bio": "Visitou Santos em 1846 com a imperatriz Teresa Cristina; uma fonte no Morro de São Bento guarda a inscrição D.P.II – 1846.", "atributos": {"misterio": 4, "coragem": 6, "fe": 7, "astucia": 9, "assombro": 2}, "habilidade": "Decreto: escolhe o atributo da rodada."}
+    {"id": "dom-pedro-ii", "nome": "Dom Pedro II", "papel": "Imperador do Brasil (visita de 1846)", "classe": "Imperador Poeta", "tipo": "imperador", "raridade": "Épica", "historico": "historico", "mitos": ["fonte-dom-pedro"], "bio": "Visitou Santos em 1846 com a imperatriz Teresa Cristina; uma fonte no Morro de São Bento guarda a inscrição D.P.II – 1846.", "atributos": {"misterio": 4, "coragem": 6, "fe": 7, "astucia": 9, "assombro": 2}, "habilidade": "Decreto: escolhe o atributo da rodada."},
+    {"id": "jose-anchieta", "nome": "José de Anchieta", "papel": "Jesuíta, poeta e catequista do litoral", "classe": "Poeta Peregrino", "tipo": "santo", "raridade": "Lendária", "historico": "historico", "mitos": ["biquinha-anchieta", "cama-anchieta"], "bio": "Nascido em Tenerife (1534) e morto no Espírito Santo (1597), percorreu o litoral paulista catequizando e escrevendo. A tradição o põe junto à Biquinha de São Vicente e à Cama de pedra de Itanhaém. Canonizado em 2014.", "atributos": {"misterio": 5, "coragem": 8, "fe": 10, "astucia": 7, "assombro": 6}, "habilidade": "Versos na Areia: recupera uma carta descartada ao compor um poema."},
+    {"id": "viajantes-biquinha", "nome": "Os viajantes da Biquinha", "papel": "Visitantes que bebem da fonte e prometem voltar", "classe": "Coro dos Retornos", "tipo": "povo", "raridade": "Comum", "historico": "coletivo", "mitos": ["biquinha-anchieta"], "bio": "Turistas, romeiros e moradores que, há gerações, enchem a garrafa ou a mão na Biquinha — alguns por sede, outros pela promessa de retorno.", "atributos": {"misterio": 4, "coragem": 4, "fe": 7, "astucia": 5, "assombro": 5}, "habilidade": "Volta Garantida: uma carta derrotada retorna à mão na rodada seguinte."},
+    {"id": "hans-staden", "nome": "Hans Staden", "papel": "Artilheiro alemão do forte da Bertioga e cronista", "classe": "Cronista Cativo", "tipo": "soldado", "raridade": "Épica", "historico": "historico", "mitos": ["hans-staden-bertioga"], "bio": "Mercenário de Homberg (Hesse) que serviu como artilheiro na Bertioga, foi capturado pelos tupinambás em 1554 e, de volta à Europa, publicou o relato ilustrado que o tornou famoso.", "atributos": {"misterio": 5, "coragem": 7, "fe": 8, "astucia": 9, "assombro": 7}, "habilidade": "Relato Verdadeiro: revela um atributo da carta adversária antes de escolher."},
+    {"id": "cunhambebe", "nome": "Cunhambebe", "papel": "Chefe tupinambá do litoral norte", "classe": "Morubixaba das Marés", "tipo": "povo", "raridade": "Lendária", "historico": "historico", "mitos": ["hans-staden-bertioga"], "bio": "Líder tupinambá citado por Staden e por cronistas franceses como chefe poderoso da costa, aliado dos franceses contra os portugueses. Conhecemos sua voz só por testemunhos europeus — e isso deve ser lembrado ao lê-los.", "atributos": {"misterio": 6, "coragem": 10, "fe": 5, "astucia": 8, "assombro": 8}, "habilidade": "Confederação: soma 2 de coragem para cada aliado em jogo."}
   ]
 }
